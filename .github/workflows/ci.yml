@@ -283,9 +283,11 @@ jobs:
                 echo "$IMAGE:$t exists but was built from $rev, not $GITHUB_SHA"; exit 1
               fi
             done
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "prod=$(docker buildx imagetools inspect "$IMAGE:$v" --format '{{json .Manifest}}' | jq -r .digest)" >> "$GITHUB_OUTPUT"
-            echo "debug=$(docker buildx imagetools inspect "$IMAGE:$v-debug" --format '{{json .Manifest}}' | jq -r .digest)" >> "$GITHUB_OUTPUT"
+            {
+              echo "exists=true"
+              echo "prod=$(docker buildx imagetools inspect "$IMAGE:$v" --format '{{json .Manifest}}' | jq -r .digest)"
+              echo "debug=$(docker buildx imagetools inspect "$IMAGE:$v-debug" --format '{{json .Manifest}}' | jq -r .digest)"
+            } >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi

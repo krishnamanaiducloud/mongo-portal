@@ -9,9 +9,9 @@ persistent volumes or Secrets.
 | Release | Value |
 | --- | --- |
 | Helm chart | `oci://registry-1.docker.io/mohankrishna999/mongo-portal-helm` |
-| Chart and application version | `0.0.14` |
-| Default image | `docker.io/mohankrishna999/mongo-portal:0.0.14` |
-| Diagnostic image | `docker.io/mohankrishna999/mongo-portal:0.0.14-debug` |
+| Chart and application version | `0.0.15` |
+| Default image | `docker.io/mohankrishna999/mongo-portal:0.0.15` |
+| Diagnostic image | `docker.io/mohankrishna999/mongo-portal:0.0.15-debug` |
 | Image platform | `linux/amd64` |
 
 ## Before installation
@@ -108,7 +108,7 @@ the original `mongo-portal` application name.
 
 ```sh
 CHART=oci://registry-1.docker.io/mohankrishna999/mongo-portal-helm
-VERSION=0.0.14
+VERSION=0.0.15
 RELEASE=mongo-portal
 NAMESPACE=mongo-portal
 

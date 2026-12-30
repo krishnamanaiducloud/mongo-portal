@@ -13,7 +13,8 @@ DEBUG="${2:?debug image}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${OUT:-$ROOT/reports}"
 mkdir -p "$OUT"
-export PATH="$PATH:$(go env GOPATH)/bin"
+PATH="$PATH:$(go env GOPATH)/bin"
+export PATH
 status=0
 section() { printf '\n==== %s\n' "$*"; }
 

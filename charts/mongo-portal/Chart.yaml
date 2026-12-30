@@ -6,12 +6,12 @@ annotations:
   artifacthub.io/category: database
   artifacthub.io/changes: |
     - kind: added
-      description: Publish the chart for Kubernetes and OpenShift with the Mongo Portal 0.0.14 images.
+      description: Publish the chart for Kubernetes and OpenShift with the Mongo Portal 0.0.15 images.
   artifacthub.io/images: |
     - name: mongo-portal
-      image: docker.io/mohankrishna999/mongo-portal:0.0.14
+      image: docker.io/mohankrishna999/mongo-portal:0.0.15
     - name: mongo-portal-debug
-      image: docker.io/mohankrishna999/mongo-portal:0.0.14-debug
+      image: docker.io/mohankrishna999/mongo-portal:0.0.15-debug
   artifacthub.io/links: |
     - name: Configuration
       url: https://github.com/krishnamanaiducloud/mongo-portal/blob/main/docs/configuration.md
@@ -20,7 +20,7 @@ annotations:
     - name: Preflight checks
       url: https://github.com/krishnamanaiducloud/mongo-portal/blob/main/docs/preflight.md
 apiVersion: v2
-appVersion: 0.0.14
+appVersion: 0.0.15
 description: Manage MongoDB on Kubernetes and OpenShift with individual database identities,
   optional single sign-on, role-based access and auditing.
 home: https://github.com/krishnamanaiducloud/mongo-portal
@@ -38,4 +38,4 @@ name: mongo-portal-helm
 sources:
 - https://github.com/krishnamanaiducloud/mongo-portal
 type: application
-version: 0.0.14
+version: 0.0.15

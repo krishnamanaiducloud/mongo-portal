@@ -41,8 +41,7 @@ kind create cluster --name "$CLUSTER" ${NODE_IMAGE:+--image "$NODE_IMAGE"} --wai
 # admin may do everything, and retry setup calls that still race it.
 for _ in $(seq 1 90); do [ "$(k auth can-i '*' '*' --all-namespaces 2>/dev/null)" = yes ] && break; sleep 2; done
 kr() {
-  local i
-  for i in $(seq 1 15); do k "$@" && return 0; sleep 2; done
+  for _ in $(seq 1 15); do k "$@" && return 0; sleep 2; done
   return 1
 }
 docker image inspect "$MONGO_IMAGE" >/dev/null 2>&1 || docker pull -q "$MONGO_IMAGE" >/dev/null

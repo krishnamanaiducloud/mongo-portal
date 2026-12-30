@@ -46,7 +46,7 @@
     "vitest": "^5.0.5"
   },
   "overrides": {
-    "basic-ftp": "6.2.2",
+    "basic-ftp": "6.2.8",
     "body-parser": "2.4.0",
     "zod": "^4.6.6"
   }

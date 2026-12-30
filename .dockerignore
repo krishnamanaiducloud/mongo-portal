@@ -9,3 +9,4 @@ web/dist
 **/*_test.go
 **/*.test.ts
 **/*.test.tsx
+!build/sqlite/**
