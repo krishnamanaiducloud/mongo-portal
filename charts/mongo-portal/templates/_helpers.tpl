@@ -1,12 +1,14 @@
+{{/* Keep the original workload names and immutable selectors across OCI chart renames. */}}
 {{- define "mongo-portal.name" -}}
-{{- .Chart.Name | trunc 63 | trimSuffix "-" -}}
+{{- .Chart.Name | trimSuffix "-helm" | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
 {{- define "mongo-portal.fullname" -}}
-{{- if contains .Chart.Name .Release.Name -}}
+{{- $name := include "mongo-portal.name" . -}}
+{{- if contains $name .Release.Name -}}
 {{- .Release.Name | trunc 63 | trimSuffix "-" -}}
 {{- else -}}
-{{- printf "%s-%s" .Release.Name .Chart.Name | trunc 63 | trimSuffix "-" -}}
+{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 {{- end -}}
 

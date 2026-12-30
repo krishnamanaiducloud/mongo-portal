@@ -1,11 +1,8 @@
-# Organization-neutral defaults. Nothing here names a company, cluster,
-# registry account, MongoDB host or identity provider: set those per
-# environment (a values file per environment, or --set).
-
-# Container image. repository is required (the published image or your
-# mirror). Production should pin a digest; tag defaults to the appVersion.
+# Use the published image or set repository to your mirror. An explicit
+# digest takes precedence over the tag and variant. The default tag is
+# appVersion, with the -debug suffix only for the debug variant.
 image:
-  repository: ""
+  repository: docker.io/mohankrishna999/mongo-portal
   tag: ""
   digest: ""
   # production (no shell) or debug (diagnostic tools: mongosh, curl, openssl)
@@ -48,11 +45,9 @@ config:
         mode: "${MONGODB_TLS_MODE:-enabled}"
         caFile: /etc/mongo-portal/mongodb-ca/ca.crt
 
-# Environment of the portal container: values for the configuration
-# placeholders (MONGODB_URI is required by the default configuration).
-env:
-  MONGODB_URI: ""
-  PORTAL_PUBLIC_URL: ""
+# The default profile needs MONGODB_URI. Supply a credential-free address
+# through env, extraEnv or envFrom. Empty explicit values mask envFrom.
+env: {}
 # Further variables, for example from Secrets or ConfigMaps.
 extraEnv: []
 envFrom: []
@@ -139,7 +134,10 @@ transfer:
 podSecurityContext: {}
 podAnnotations: {}
 podLabels: {}
-nodeSelector: {}
+# The public images are built for Linux amd64.
+nodeSelector:
+  kubernetes.io/os: linux
+  kubernetes.io/arch: amd64
 tolerations: []
 affinity: {}
 topologySpread: true

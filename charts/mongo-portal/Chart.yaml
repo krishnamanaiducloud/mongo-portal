@@ -1,10 +1,41 @@
+annotations:
+  artifacthub.io/signKey: |
+    fingerprint: F5633256A9BA53D76A1C9C73FC408ACD46565C94CFCB9154910EE0B15AD53F92
+    url: https://raw.githubusercontent.com/krishnamanaiducloud/mongo-portal/main/cosign.pub
+  artifacthub.io/license: NOASSERTION
+  artifacthub.io/category: database
+  artifacthub.io/changes: |
+    - kind: added
+      description: Publish the chart for Kubernetes and OpenShift with the Mongo Portal 0.0.14 images.
+  artifacthub.io/images: |
+    - name: mongo-portal
+      image: docker.io/mohankrishna999/mongo-portal:0.0.14
+    - name: mongo-portal-debug
+      image: docker.io/mohankrishna999/mongo-portal:0.0.14-debug
+  artifacthub.io/links: |
+    - name: Configuration
+      url: https://github.com/krishnamanaiducloud/mongo-portal/blob/main/docs/configuration.md
+    - name: Access control
+      url: https://github.com/krishnamanaiducloud/mongo-portal/blob/main/docs/rbac.md
+    - name: Preflight checks
+      url: https://github.com/krishnamanaiducloud/mongo-portal/blob/main/docs/preflight.md
 apiVersion: v2
-name: mongo-portal
-description: MongoDB management portal where every user works with their own MongoDB identity (SCRAM or MONGODB-OIDC), with OpenShift or OIDC single sign-on, RBAC and audit.
-type: application
-version: 0.0.5
-appVersion: 0.0.5
-keywords: [mongodb, openshift, oidc, portal]
+appVersion: 0.0.14
+description: Manage MongoDB on Kubernetes and OpenShift with individual database identities,
+  optional single sign-on, role-based access and auditing.
 home: https://github.com/krishnamanaiducloud/mongo-portal
+icon: https://raw.githubusercontent.com/krishnamanaiducloud/mongo-portal/main/web/public/favicon.svg
+keywords:
+- mongodb
+- kubernetes
+- openshift
+- oidc
+- portal
+maintainers:
+- name: Mongo Portal maintainers
+  url: https://github.com/krishnamanaiducloud/mongo-portal
+name: mongo-portal-helm
 sources:
-  - https://github.com/krishnamanaiducloud/mongo-portal
+- https://github.com/krishnamanaiducloud/mongo-portal
+type: application
+version: 0.0.14
