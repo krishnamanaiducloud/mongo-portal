@@ -1,53 +1,611 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "mongo-portal-helm chart values",
   "type": "object",
-  "required": ["image", "platform", "config"],
   "properties": {
     "image": {
       "type": "object",
       "properties": {
-        "repository": { "type": "string" },
-        "tag": { "type": "string" },
-        "digest": { "type": "string", "pattern": "^(|sha256:[a-f0-9]{64})$" },
-        "variant": { "enum": ["production", "debug"] },
-        "pullPolicy": { "enum": ["Always", "IfNotPresent", "Never"] }
+        "repository": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^(|sha256:[a-f0-9]{64})$",
+          "description": "Optional immutable SHA-256 image digest."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "production",
+            "debug"
+          ]
+        },
+        "pullPolicy": {
+          "type": "string",
+          "enum": [
+            "Always",
+            "IfNotPresent",
+            "Never"
+          ]
+        }
+      },
+      "description": "Container image selection. A nonempty digest takes precedence over the tag."
+    },
+    "imagePullSecrets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
       }
     },
-    "platform": { "enum": ["openshift", "kubernetes"] },
-    "replicaCount": { "type": "integer", "minimum": 1 },
+    "platform": {
+      "type": "string",
+      "description": "Cluster platform settings.",
+      "enum": [
+        "openshift",
+        "kubernetes"
+      ]
+    },
+    "replicaCount": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Desired replicas when autoscaling is disabled."
+    },
     "config": {
       "type": "object",
-      "required": ["profiles"],
       "properties": {
-        "profiles": { "type": "array", "minItems": 1 }
-      }
+        "environment": {
+          "type": "string"
+        },
+        "server": {
+          "type": "object",
+          "properties": {
+            "publicOrigin": {
+              "type": "string"
+            }
+          }
+        },
+        "identity": {
+          "type": "object",
+          "properties": {
+            "openshift": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "enum": [
+                    true,
+                    false,
+                    "auto",
+                    "true",
+                    "false"
+                  ]
+                }
+              }
+            },
+            "requireSSO": {
+              "type": "boolean"
+            },
+            "oidc": {
+              "type": "object",
+              "properties": {
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "session": {
+          "type": "object",
+          "properties": {
+            "idleTimeout": {
+              "type": "string"
+            },
+            "absoluteTimeout": {
+              "type": "string"
+            },
+            "registry": {
+              "type": "boolean"
+            }
+          }
+        },
+        "monitoring": {
+          "type": "object",
+          "properties": {
+            "slowOperation": {
+              "type": "string"
+            }
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "MongoDB connection profiles made available to the portal.",
+          "minItems": 1
+        },
+        "store": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "profile": {
+              "type": "string"
+            },
+            "database": {
+              "type": "string"
+            },
+            "usernameFile": {
+              "type": "string"
+            },
+            "passwordFile": {
+              "type": "string"
+            }
+          }
+        },
+        "audit": {
+          "type": "object",
+          "properties": {
+            "persist": {
+              "type": "boolean"
+            },
+            "retention": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "description": "Application configuration. Use secret references for credentials.",
+      "required": [
+        "profiles"
+      ]
     },
     "env": {
       "type": "object",
-      "additionalProperties": { "type": ["string", "number", "boolean"] }
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      },
+      "description": "Application environment settings. Use Secret references for credentials."
+    },
+    "extraEnv": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "valueFrom": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "envFrom": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rbacPolicy": {
+      "type": "object",
+      "properties": {
+        "create": {
+          "type": "boolean"
+        },
+        "defaultRole": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "string"
+        }
+      }
+    },
+    "secrets": {
+      "type": "object",
+      "properties": {
+        "session": {
+          "type": "string"
+        },
+        "oidc": {
+          "type": "string"
+        },
+        "store": {
+          "type": "string"
+        },
+        "mongodbClient": {
+          "type": "string"
+        }
+      }
+    },
+    "mongodbCA": {
+      "type": "object",
+      "properties": {
+        "configMap": {
+          "type": "string"
+        }
+      }
     },
     "tls": {
       "type": "object",
       "properties": {
-        "enabled": { "type": "boolean" },
-        "secretName": { "type": "string", "minLength": 1 },
-        "serviceCA": { "type": "boolean" }
+        "enabled": {
+          "type": "boolean"
+        },
+        "secretName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "serviceCA": {
+          "type": "boolean"
+        }
+      }
+    },
+    "serviceAccount": {
+      "type": "object",
+      "properties": {
+        "create": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Service account creation and configuration."
+    },
+    "openshift": {
+      "type": "object",
+      "properties": {
+        "oauthClient": {
+          "type": "boolean"
+        },
+        "requiredSCC": {
+          "type": "string"
+        },
+        "sccRoleBinding": {
+          "type": "object",
+          "properties": {
+            "create": {
+              "type": "boolean"
+            },
+            "clusterRole": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "host": {
+          "type": "string"
+        },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "OpenShift Route configuration."
+    },
+    "ingress": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "className": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "tlsSecretName": {
+          "type": "string"
+        }
+      },
+      "description": "HTTP ingress configuration."
+    },
+    "service": {
+      "type": "object",
+      "properties": {
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "requests": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Kubernetes resource quantity, for example 250m, 512Mi or 1."
+          },
+          "properties": {
+            "cpu": {
+              "type": [
+                "number",
+                "string"
+              ],
+              "description": "Kubernetes resource quantity, for example 250m, 512Mi or 1."
+            },
+            "memory": {
+              "type": [
+                "number",
+                "string"
+              ],
+              "description": "Kubernetes resource quantity, for example 250m, 512Mi or 1."
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Kubernetes resource quantity, for example 250m, 512Mi or 1."
+          },
+          "properties": {
+            "cpu": {
+              "type": [
+                "number",
+                "string"
+              ],
+              "description": "Kubernetes resource quantity, for example 250m, 512Mi or 1."
+            },
+            "memory": {
+              "type": [
+                "number",
+                "string"
+              ],
+              "description": "Kubernetes resource quantity, for example 250m, 512Mi or 1."
+            }
+          }
+        }
+      },
+      "description": "Pod resource requests and limits."
+    },
+    "goMemLimit": {
+      "type": [
+        "number",
+        "string"
+      ],
+      "description": "Kubernetes resource quantity, for example 250m, 512Mi or 1."
+    },
+    "transfer": {
+      "type": "object",
+      "properties": {
+        "sizeLimit": {
+          "type": "string"
+        }
+      }
+    },
+    "podSecurityContext": {
+      "type": "object",
+      "description": "Pod-level Kubernetes security settings."
+    },
+    "podAnnotations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "podLabels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "nodeSelector": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "tolerations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "affinity": {
+      "type": "object"
+    },
+    "topologySpread": {
+      "type": "boolean"
+    },
+    "terminationGracePeriodSeconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "podDisruptionBudget": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "minAvailable": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+%?$"
+            }
+          ]
+        }
+      },
+      "description": "Availability requirements for voluntary disruptions."
+    },
+    "autoscaling": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "minReplicas": {
+          "type": "integer"
+        },
+        "maxReplicas": {
+          "type": "integer"
+        },
+        "targetCPUUtilizationPercentage": {
+          "type": "integer"
+        }
       }
     },
     "networkPolicy": {
       "type": "object",
       "properties": {
-        "enabled": { "type": "boolean" },
+        "enabled": {
+          "type": "boolean"
+        },
+        "ingress": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "metricsFrom": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
         "egress": {
           "type": "object",
           "properties": {
+            "dns": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "dnsPorts": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              }
+            },
             "mongodb": {
               "type": "array",
-              "items": { "type": "object", "required": ["to"] }
+              "items": {
+                "type": "object",
+                "required": [
+                  "to"
+                ]
+              }
+            },
+            "httpsPorts": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              }
+            },
+            "extra": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
             }
           }
         }
+      },
+      "description": "Ingress and egress rules for this release."
+    },
+    "serviceMonitor": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "interval": {
+          "type": "string"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
       }
+    },
+    "tests": {
+      "type": "object",
+      "properties": {
+        "preflight": {
+          "type": "boolean"
+        }
+      },
+      "description": "Helm connectivity test settings."
     }
-  }
+  },
+  "required": [
+    "image",
+    "platform",
+    "config"
+  ]
 }

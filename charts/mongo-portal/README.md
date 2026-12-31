@@ -1,5 +1,9 @@
 # Mongo Portal
 
+## Values validation
+
+Chart 0.0.16 expands `values.schema.json` and keeps application 0.0.15. Substitute the documented environment variables in example profiles before validation. Helm checks their structure. Run `helm test` after installation to check the actual MongoDB connection, TLS and session configuration.
+
 Mongo Portal lets people browse, query and monitor MongoDB using their own
 database accounts. It supports SCRAM and MONGODB-OIDC, optional OpenShift or
 OIDC sign-in, role-based access and auditing. The chart installs the portal
@@ -9,7 +13,8 @@ persistent volumes or Secrets.
 | Release | Value |
 | --- | --- |
 | Helm chart | `oci://registry-1.docker.io/mohankrishna999/mongo-portal-helm` |
-| Chart and application version | `0.0.15` |
+| Chart version | `0.0.16` |
+| Application version | `0.0.15` |
 | Default image | `docker.io/mohankrishna999/mongo-portal:0.0.15` |
 | Diagnostic image | `docker.io/mohankrishna999/mongo-portal:0.0.15-debug` |
 | Image platform | `linux/amd64` |
@@ -108,7 +113,7 @@ the original `mongo-portal` application name.
 
 ```sh
 CHART=oci://registry-1.docker.io/mohankrishna999/mongo-portal-helm
-VERSION=0.0.15
+VERSION=0.0.16
 RELEASE=mongo-portal
 NAMESPACE=mongo-portal
 

@@ -5,8 +5,8 @@ annotations:
   artifacthub.io/license: NOASSERTION
   artifacthub.io/category: database
   artifacthub.io/changes: |
-    - kind: added
-      description: Publish the chart for Kubernetes and OpenShift with the Mongo Portal 0.0.15 images.
+    - kind: changed
+      description: "Extend the values schema to cover the chart settings and example profiles. Keep application 0.0.15."
   artifacthub.io/images: |
     - name: mongo-portal
       image: docker.io/mohankrishna999/mongo-portal:0.0.15
@@ -38,4 +38,4 @@ name: mongo-portal-helm
 sources:
 - https://github.com/krishnamanaiducloud/mongo-portal
 type: application
-version: 0.0.15
+version: 0.0.16
